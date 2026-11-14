@@ -6,7 +6,6 @@ REPO_URL="https://github.com/frozenfrank/byte-bin.git"
 INSTALL_DIR="$HOME/.dotfiles"
 
 BASHRC_FILE="$HOME/.bashrc"
-BASH_PROFILE_FILE="$HOME/.bash_profile"
 
 echo "Installing dotfiles..."
 
@@ -34,23 +33,7 @@ else
     echo ".bashrc already configured"
 fi
 
-# -----------------------------
-# Insert into .bash_profile (aliases)
-# -----------------------------
-BASH_PROFILE_MARK="# >>> dotfiles bash_profile >>>"
-BASH_PROFILE_LINE='[ -f "$HOME/.dotfiles/bash_profile.sh" ] && source "$HOME/.dotfiles/bash_profile.sh"'
-
-if ! grep -q "$BASH_PROFILE_MARK" "$BASH_PROFILE_FILE" 2>/dev/null; then
-    echo "" >> "$BASH_PROFILE_FILE"
-    echo "$BASH_PROFILE_MARK" >> "$BASH_PROFILE_FILE"
-    echo "$BASH_PROFILE_LINE" >> "$BASH_PROFILE_FILE"
-    echo "# <<< dotfiles bash_profile <<<" >> "$BASH_PROFILE_FILE"
-    echo "Added aliases hook to .bash_profile"
-else
-    echo ".bash_profile already configured"
-fi
-
-source "$BASH_PROFILE_FILE"
+source "$INSTALL_DIR/bash_profile.sh"
 echo "Inspect the available commands at this file:"
 echo "  $INSTALL_DIR/.bash_aliases"
 

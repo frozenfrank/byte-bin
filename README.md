@@ -17,8 +17,13 @@ curl -fsSL https://raw.githubusercontent.com/frozenfrank/byte-bin/dotfiles/insta
 
 The install script will:
 1. Clone a single branch of the repository into `~/.dotfiles`
-2. Add a hook to `~/.bashrc` to auto-update when changes are made
-3. Add a hook to `~/.bash_profile` to load aliases in every new session
+2. Add a hook to `~/.bashrc` that auto-updates the repo and loads the aliases in every new session
+
+The installer doesn't touch `~/.bash_profile`. Creating that file stops Bash from reading `~/.profile`, which on Ubuntu is what loads `~/.bashrc` in login shells. Git for Windows creates a `~/.bash_profile` that loads `~/.bashrc` if you don't have one. If you already have a `~/.bash_profile`, make sure it loads `~/.bashrc`:
+
+```shell
+[ -f "$HOME/.bashrc" ] && . "$HOME/.bashrc"
+```
 
 #### Not using `bash`?
 
