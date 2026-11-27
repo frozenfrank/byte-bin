@@ -107,6 +107,7 @@ alias logu="git log --oneline @{u}..@"
 alias graphu="git log --oneline --graph @ @{u}"
 alias resetu="git reset --hard @{u}"
 alias rebaseu="git rebase --autosquash @{u}"
+alias rebasei="git -c core.editor='code --wait' rebase -i --autosquash"
 alias diffu="git diff @{u}..@"
 alias mergeu="git merge --no-ff --no-edit @{u}"
 
