@@ -113,14 +113,15 @@ alias diffu="git diff @{u}..@"
 alias mergeu="git merge --no-ff --no-edit @{u}"
 
 alias rangediffu="git range-diff @{u}..."
-function range-diff() {
+function rangediff() {
   # Compares two versions of the same branch after rebasing onto a base branch
-  # Usage: range-diff [OLD_BRANCH] [BASE_BRANCH] [NEW_BRANCH] [NEW_BASE_BRANCH] [--] [GIT_RANGE_DIFF_OPTIONS...]
+  # Usage: rangediff [OLD_BRANCH] [BASE_BRANCH] [NEW_BRANCH] [NEW_BASE_BRANCH] [--] [GIT_RANGE_DIFF_OPTIONS...]
   # The branches are considered as only the commits not reachable from the base branch.
   # This is equivalent to BASE..OLD, or BASE ^OLD, from from the `git log` realm
+  # BASE_BRANCH defaults to `stage1` if that ref exists, otherwise `main`
   # With only OLD_BRANCH given, compares its upstream (older) against itself (newer)
   # Any remaining args (anything starting with `-`, or everything after a literal `--`)
-  # are passed straight through to `git range-diff`. Eg: range-diff @ stage1 -w -s
+  # are passed straight through to `git range-diff`. Eg: rangediff @ stage1 -w -s
   local POS=()
   while [ $# -gt 0 ]; do
     case "$1" in
@@ -131,7 +132,9 @@ function range-diff() {
   done
 
   local OLD="${POS[0]:-@}"
-  local OLD_BASE="${POS[1]:-stage1}"
+  local DEFAULT_BASE="main"
+  git rev-parse --verify --quiet stage1 >/dev/null && DEFAULT_BASE="stage1"
+  local OLD_BASE="${POS[1]:-$DEFAULT_BASE}"
   local NEW="${POS[2]}"
   local NEW_BASE="${POS[3]:-$OLD_BASE}"
 
